@@ -1,0 +1,112 @@
+// Theme Toggle
+function toggleTheme() {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+}
+
+// Load saved theme
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+    document.documentElement.setAttribute('data-theme', savedTheme);
+}
+
+// View Toggle
+let isMobileView = window.innerWidth <= 768;
+
+function toggleView() {
+    isMobileView = !isMobileView;
+    const desktop = document.getElementById('desktopView');
+    const mobile = document.getElementById('mobileView');
+    const btn = document.querySelector('.view-toggle');
+    
+    if (isMobileView) {
+        desktop.style.display = 'none';
+        mobile.style.display = 'flex';
+        btn.textContent = '🖥️ เดสก์ท็อป';
+    } else {
+        desktop.style.display = 'block';
+        mobile.style.display = 'none';
+        btn.textContent = '📱 มือถือ';
+    }
+}
+
+// Auto-switch based on screen size
+window.addEventListener('resize', () => {
+    if (window.innerWidth <= 768 && !isMobileView) {
+        toggleView();
+    } else if (window.innerWidth > 768 && isMobileView) {
+        toggleView();
+    }
+});
+
+// Initialize view
+if (window.innerWidth <= 768) {
+    toggleView();
+}
+
+// Class Details Modal
+function showClassDetails(code, credits, room, count) {
+    document.getElementById('modalCode').textContent = code;
+    document.getElementById('modalCredits').textContent = credits + ' หน่วยกิต';
+    document.getElementById('modalRoom').textContent = room;
+    document.getElementById('modalCount').textContent = count + ' คน';
+    
+    // Determine day from code
+    const dayMap = {
+        '155-380': 'อังคาร',
+        '155-458': 'อังคาร',
+        '103-210': 'พุธ',
+        '155-495': 'พุธ',
+        '155-394': 'พฤหัสบดี',
+        '155-392': 'พฤหัสบดี',
+        '155-327': 'เสาร์'
+    };
+    document.getElementById('modalDay').textContent = dayMap[code] || '-';
+    
+    const modal = document.getElementById('classModal');
+    modal.classList.add('show');
+}
+
+function closeModal(event) {
+    if (event && event.target !== event.currentTarget && !event.target.classList.contains('close-btn')) return;
+    document.getElementById('classModal').classList.remove('show');
+}
+
+// Close modal on Escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeModal();
+    }
+});
+
+// Animate stats on load
+window.addEventListener('load', () => {
+    const stats = document.querySelectorAll('.stat-number');
+    stats.forEach((stat, index) => {
+        const target = parseInt(stat.textContent);
+        let current = 0;
+        const increment = target / 30;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                stat.textContent = target;
+                clearInterval(timer);
+            } else {
+                stat.textContent = Math.floor(current);
+            }
+        }, 30);
+    });
+});
+
+// Add hover effect to class cards
+document.querySelectorAll('.class-card, .mobile-class').forEach(card => {
+    card.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.02)';
+    });
+    card.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1)';
+    });
+});

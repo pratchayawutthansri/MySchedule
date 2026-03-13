@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 ตารางเรียน - MySchedule</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">📚 ตารางเรียน</h1>
+                <p class="subtitle">ตารางเรียนของฉัน</p>
+            </div>
+            <div class="header-actions">
+                <button class="view-toggle" onclick="toggleView()">📱 มือถือ</button>
+                <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+            </div>
+        </header>
+
+        <!-- Quick Stats -->
+        <div class="stats-card">
+            <div class="stat-item">
+                <span class="stat-number" id="totalClasses">6</span>
+                <span class="stat-label">รายวิชา</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="totalDays">5</span>
+                <span class="stat-label">วันเรียน</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="totalHours">16</span>
+                <span class="stat-label">ชั่วโมง/สัปดาห์</span>
+            </div>
+        </div>
+
+        <!-- Desktop View -->
+        <div class="schedule-container desktop-view" id="desktopView">
+            <div class="schedule-grid">
+                <!-- Header Row -->
+                <div class="grid-header time-col">วัน/เวลา</div>
+                <div class="grid-header">8:00-9:00</div>
+                <div class="grid-header">9:00-10:00</div>
+                <div class="grid-header">10:00-11:00</div>
+                <div class="grid-header">11:00-12:00</div>
+                <div class="grid-header">12:00-13:00</div>
+                <div class="grid-header">13:00-14:00</div>
+                <div class="grid-header">14:00-15:00</div>
+                <div class="grid-header">15:00-16:00</div>
+                <div class="grid-header">16:00-17:00</div>
+
+                <!-- Tuesday (อังคาร) -->
+                <div class="day-label">อังคาร</div>
+                <div class="grid-cell"></div>
+                <div class="grid-cell class-slot" style="grid-column: span 3;" onclick="showClassDetails('155-380', '3', '1, 14-206', '14')">
+                    <div class="class-card tuesday">
+                        <div class="class-code">155-380</div>
+                        <div class="class-info">(3) 1, 14-206</div>
+                        <div class="class-count">👥 14</div>
+                    </div>
+                </div>
+                <div class="grid-cell"></div>
+                <div class="grid-cell class-slot" style="grid-column: span 4;" onclick="showClassDetails('155-458', '3', '1, 14-206', '14')">
+                    <div class="class-card tuesday">
+                        <div class="class-code">155-458</div>
+                        <div class="class-info">(3) 1, 14-206</div>
+                        <div class="class-count">👥 14</div>
+                    </div>
+                </div>
+
+                <!-- Wednesday (พุธ) -->
+                <div class="day-label">พุธ</div>
+                <div class="grid-cell"></div>
+                <div class="grid-cell class-slot" style="grid-column: span 3;" onclick="showClassDetails('103-210', '3', '2, 12-907', '12')">
+                    <div class="class-card wednesday">
+                        <div class="class-code">103-210</div>
+                        <div class="class-info">(3) 2, 12-907</div>
+                        <div class="class-count">👥 12</div>
+                    </div>
+                </div>
+                <div class="grid-cell"></div>
+                <div class="grid-cell class-slot" style="grid-column: span 4;" onclick="showClassDetails('155-495', '3', '1, 14-207', '14')">
+                    <div class="class-card wednesday">
+                        <div class="class-code">155-495</div>
+                        <div class="class-info">(3) 1, 14-207</div>
+                        <div class="class-count">👥 14</div>
+                    </div>
+                </div>
+
+                <!-- Thursday (พฤหัสบดี) -->
+                <div class="day-label">พฤหัสบดี</div>
+                <div class="grid-cell"></div>
+                <div class="grid-cell class-slot" style="grid-column: span 2;" onclick="showClassDetails('155-394', '1', '1, 14-202', '14')">
+                    <div class="class-card thursday">
+                        <div class="class-code">155-394</div>
+                        <div class="class-info">(1) 1, 14-202</div>
+                        <div class="class-count">👥 14</div>
+                    </div>
+                </div>
+                <div class="grid-cell"></div>
+                <div class="grid-cell"></div>
+                <div class="grid-cell class-slot" style="grid-column: span 3;" onclick="showClassDetails('155-392', '1', '1, 14-301', '14')">
+                    <div class="class-card thursday">
+                        <div class="class-code">155-392</div>
+                        <div class="class-info">(1) 1, 14-301</div>
+                        <div class="class-count">👥 14</div>
+                    </div>
+                </div>
+                <div class="grid-cell"></div>
+
+                <!-- Friday (ศุกร์) -->
+                <div class="day-label friday">ศุกร์</div>
+                <div class="grid-cell friday-row"></div>
+                <div class="grid-cell friday-row"></div>
+                <div class="grid-cell friday-row"></div>
+                <div class="grid-cell friday-row"></div>
+                <div class="grid-cell friday-row"></div>
+                <div class="grid-cell friday-row"></div>
+                <div class="grid-cell friday-row"></div>
+                <div class="grid-cell friday-row"></div>
+                <div class="grid-cell friday-row"></div>
+
+                <!-- Saturday (เสาร์) -->
+                <div class="day-label saturday">เสาร์</div>
+                <div class="grid-cell saturday-row"></div>
+                <div class="grid-cell saturday-row"></div>
+                <div class="grid-cell saturday-row"></div>
+                <div class="grid-cell saturday-row"></div>
+                <div class="grid-cell saturday-row"></div>
+                <div class="grid-cell class-slot" style="grid-column: span 2;" onclick="showClassDetails('155-327', '1', '21, 14-206', '14')">
+                    <div class="class-card saturday">
+                        <div class="class-code">155-327</div>
+                        <div class="class-info">(1) 21, 14-206</div>
+                        <div class="class-count">👥 14</div>
+                    </div>
+                </div>
+                <div class="grid-cell saturday-row"></div>
+                <div class="grid-cell saturday-row"></div>
+                <div class="grid-cell saturday-row"></div>
+            </div>
+        </div>
+
+        <!-- Mobile View -->
+        <div class="mobile-view" id="mobileView">
+            <div class="day-card">
+                <div class="day-header tuesday">อังคาร</div>
+                <div class="class-list">
+                    <div class="mobile-class" onclick="showClassDetails('155-380', '3', '1, 14-206', '14')">
+                        <div class="mobile-time">09:00 - 12:00</div>
+                        <div class="mobile-code">155-380</div>
+                        <div class="mobile-info">(3) 1, 14-206 • 👥 14</div>
+                    </div>
+                    <div class="mobile-class" onclick="showClassDetails('155-458', '3', '1, 14-206', '14')">
+                        <div class="mobile-time">13:00 - 17:00</div>
+                        <div class="mobile-code">155-458</div>
+                        <div class="mobile-info">(3) 1, 14-206 • 👥 14</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <div class="day-header wednesday">พุธ</div>
+                <div class="class-list">
+                    <div class="mobile-class" onclick="showClassDetails('103-210', '3', '2, 12-907', '12')">
+                        <div class="mobile-time">09:00 - 12:00</div>
+                        <div class="mobile-code">103-210</div>
+                        <div class="mobile-info">(3) 2, 12-907 • 👥 12</div>
+                    </div>
+                    <div class="mobile-class" onclick="showClassDetails('155-495', '3', '1, 14-207', '14')">
+                        <div class="mobile-time">13:00 - 17:00</div>
+                        <div class="mobile-code">155-495</div>
+                        <div class="mobile-info">(3) 1, 14-207 • 👥 14</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <div class="day-header thursday">พฤหัสบดี</div>
+                <div class="class-list">
+                    <div class="mobile-class" onclick="showClassDetails('155-394', '1', '1, 14-202', '14')">
+                        <div class="mobile-time">09:00 - 11:00</div>
+                        <div class="mobile-code">155-394</div>
+                        <div class="mobile-info">(1) 1, 14-202 • 👥 14</div>
+                    </div>
+                    <div class="mobile-class" onclick="showClassDetails('155-392', '1', '1, 14-301', '14')">
+                        <div class="mobile-time">13:00 - 16:00</div>
+                        <div class="mobile-code">155-392</div>
+                        <div class="mobile-info">(1) 1, 14-301 • 👥 14</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <div class="day-header saturday">เสาร์</div>
+                <div class="class-list">
+                    <div class="mobile-class" onclick="showClassDetails('155-327', '1', '21, 14-206', '14')">
+                        <div class="mobile-time">13:00 - 15:00</div>
+                        <div class="mobile-code">155-327</div>
+                        <div class="mobile-info">(1) 21, 14-206 • 👥 14</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Class Details Modal -->
+        <div class="modal-overlay" id="classModal" onclick="closeModal(event)">
+            <div class="modal" onclick="event.stopPropagation()">
+                <div class="modal-header" id="modalHeader">
+                    <h3 id="modalCode">รายวิชา</h3>
+                    <button class="close-btn" onclick="closeModal()">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="detail-item">
+                        <span class="detail-label">หน่วยกิต</span>
+                        <span class="detail-value" id="modalCredits">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">กลุ่ม/ห้อง</span>
+                        <span class="detail-value" id="modalRoom">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">จำนวนนิสิต</span>
+                        <span class="detail-value" id="modalCount">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">วันเรียน</span>
+                        <span class="detail-value" id="modalDay">-</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" onclick="closeModal()">ปิด</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
