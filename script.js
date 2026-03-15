@@ -14,37 +14,39 @@ if (savedTheme) {
 }
 
 // View Toggle
+const appContainer = document.querySelector('.app');
 let isMobileView = window.innerWidth <= 768;
 
 function toggleView() {
     isMobileView = !isMobileView;
-    const desktop = document.getElementById('desktopView');
-    const mobile = document.getElementById('mobileView');
     const btn = document.querySelector('.view-toggle');
     
     if (isMobileView) {
-        desktop.style.display = 'none';
-        mobile.style.display = 'flex';
+        appContainer.classList.remove('force-desktop');
+        appContainer.classList.add('force-mobile');
         btn.textContent = '🖥️ เดสก์ท็อป';
     } else {
-        desktop.style.display = 'block';
-        mobile.style.display = 'none';
+        appContainer.classList.remove('force-mobile');
+        appContainer.classList.add('force-desktop');
         btn.textContent = '📱 มือถือ';
     }
 }
 
-// Auto-switch based on screen size
+// Auto-switch based on screen size (reset overrides)
 window.addEventListener('resize', () => {
-    if (window.innerWidth <= 768 && !isMobileView) {
-        toggleView();
-    } else if (window.innerWidth > 768 && isMobileView) {
-        toggleView();
+    const isActuallyMobile = window.innerWidth <= 768;
+    if (isActuallyMobile !== isMobileView) {
+        // Clear manual overrides when crossing the breakpoint naturally
+        appContainer.classList.remove('force-mobile', 'force-desktop');
+        isMobileView = isActuallyMobile;
+        const btn = document.querySelector('.view-toggle');
+        btn.textContent = isMobileView ? '🖥️ เดสก์ท็อป' : '📱 มือถือ';
     }
 });
 
-// Initialize view
-if (window.innerWidth <= 768) {
-    toggleView();
+// Initialize view state
+if (isMobileView) {
+    document.querySelector('.view-toggle').textContent = '🖥️ เดสก์ท็อป';
 }
 
 // Class Details Modal

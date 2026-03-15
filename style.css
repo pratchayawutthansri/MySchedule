@@ -120,6 +120,7 @@ body::before {
     cursor: pointer;
     transition: all 0.3s ease;
     color: var(--text);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
 }
 
@@ -614,22 +615,38 @@ body::before {
     }
     
     .desktop-view {
-        display: none !important;
+        display: none;
     }
     
     .mobile-view {
-        display: flex !important;
+        display: flex;
         flex-direction: column;
     }
 }
 
+/* View Overrides */
+.app.force-mobile .desktop-view {
+    display: none !important;
+}
+.app.force-mobile .mobile-view {
+    display: flex !important;
+    flex-direction: column;
+}
+
+.app.force-desktop .desktop-view {
+    display: block !important;
+}
+.app.force-desktop .mobile-view {
+    display: none !important;
+}
+
 @media (min-width: 769px) {
     .mobile-view {
-        display: none !important;
+        display: none;
     }
     
     .desktop-view {
-        display: block !important;
+        display: block;
     }
 }
 
